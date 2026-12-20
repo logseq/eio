@@ -1,7 +1,9 @@
 #include "primitives.h"
 
 #include <errno.h>
+#ifndef _WIN32
 #include <sys/param.h>
+#endif
 
 #ifdef __FreeBSD__
 # define HAVE_CAPSICUM

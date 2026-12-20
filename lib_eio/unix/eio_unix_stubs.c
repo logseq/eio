@@ -1,9 +1,11 @@
 #include "primitives.h"
 
+#ifndef _WIN32
 #include <unistd.h>
+#include <dirent.h>
+#endif
 #include <fcntl.h>
 #include <errno.h>
-#include <dirent.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <string.h>

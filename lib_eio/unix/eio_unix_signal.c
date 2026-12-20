@@ -2,7 +2,9 @@
 
 #include "primitives.h"
 
+#ifndef _WIN32
 #include <unistd.h>
+#endif
 #include <fcntl.h>
 #include <errno.h>
 
