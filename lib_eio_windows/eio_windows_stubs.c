@@ -12,7 +12,9 @@
 #include <ntstatus.h>
 #include <bcrypt.h>
 #include <winternl.h>
-#include <ntdef.h>
+/* ntdef.h must not be included alongside windows.h on MSVC: both define
+   _PROCESSOR_NUMBER/_GROUP_AFFINITY and friends. winternl.h already
+   provides the NT native API surface used here. */
 
 #include <caml/mlvalues.h>
 #include <caml/memory.h>
