@@ -46,6 +46,31 @@ typedef struct {
 } EIO_WIN32_REPARSE_DATA_BUFFER;
 #define REPARSE_DATA_BUFFER EIO_WIN32_REPARSE_DATA_BUFFER
 
+/* MSVC user-mode portability gaps (mingw-w64 exposes all of this): */
+#if defined(_MSC_VER)
+#include <BaseTsd.h>
+#if !defined(_SSIZE_T_DEFINED) && !defined(ssize_t)
+typedef SSIZE_T ssize_t;
+#define _SSIZE_T_DEFINED
+#endif
+#endif
+
+#ifndef SYMLINK_FLAG_RELATIVE
+#define SYMLINK_FLAG_RELATIVE 0x1
+#endif
+
+/* winternl.h omits NtSetInformationFile; declare it ourselves (identical
+   prototype, so harmless if a future SDK adds it). */
+NTSYSAPI NTSTATUS NTAPI NtSetInformationFile(
+  HANDLE FileHandle, PIO_STATUS_BLOCK IoStatusBlock, PVOID FileInformation,
+  ULONG Length, FILE_INFORMATION_CLASS FileInformationClass);
+
+/* winternl.h's FILE_INFORMATION_CLASS is truncated; these ntifs values are
+   stable ABI. Defined after all includes so they shadow any enum members
+   already present (with identical values). */
+#define FileRenameInformation ((FILE_INFORMATION_CLASS)10)
+#define FileRenameInformationEx ((FILE_INFORMATION_CLASS)65)
+
 #include <caml/mlvalues.h>
 #include <caml/memory.h>
 #include <caml/alloc.h>
