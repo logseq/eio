@@ -4,7 +4,7 @@ let () =
   C.main ~name:"discover" (fun c ->
       let defs =
         C.C_define.import c ~c_flags:["-D_LARGEFILE64_SOURCE"]
-          ~includes:["sys/types.h"; "sys/stat.h"; "fcntl.h"; "winternl.h"; "ntdef.h"]
+          ~includes:["sys/types.h"; "sys/stat.h"; "fcntl.h"; "windows.h"; "winternl.h"; "ntstatus.h"]
           C.C_define.Type.[
             "_O_RDONLY", Int;
             "_O_RDWR", Int;
