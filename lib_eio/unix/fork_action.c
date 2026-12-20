@@ -29,6 +29,8 @@
 #include "fork_action.h"
 
 #ifdef _WIN32
+#include <io.h>
+#define write _write
 CAMLextern value caml_unix_error_of_code(int errcode);
 #endif
 
