@@ -16,6 +16,36 @@
    _PROCESSOR_NUMBER/_GROUP_AFFINITY and friends. winternl.h already
    provides the NT native API surface used here. */
 
+/* REPARSE_DATA_BUFFER is a driver-header type absent from user-mode
+   winnt.h on MSVC (mingw-w64 exposes it as an extension). The layout is
+   a stable FSCTL ABI, so define it locally and alias the name. */
+typedef struct {
+  ULONG ReparseTag;
+  USHORT ReparseDataLength;
+  USHORT Reserved;
+  union {
+    struct {
+      USHORT SubstituteNameOffset;
+      USHORT SubstituteNameLength;
+      USHORT PrintNameOffset;
+      USHORT PrintNameLength;
+      ULONG Flags;
+      WCHAR PathBuffer[1];
+    } SymbolicLinkReparseBuffer;
+    struct {
+      USHORT SubstituteNameOffset;
+      USHORT SubstituteNameLength;
+      USHORT PrintNameOffset;
+      USHORT PrintNameLength;
+      WCHAR PathBuffer[1];
+    } MountPointReparseBuffer;
+    struct {
+      UCHAR DataBuffer[1];
+    } GenericReparseBuffer;
+  };
+} EIO_WIN32_REPARSE_DATA_BUFFER;
+#define REPARSE_DATA_BUFFER EIO_WIN32_REPARSE_DATA_BUFFER
+
 #include <caml/mlvalues.h>
 #include <caml/memory.h>
 #include <caml/alloc.h>
