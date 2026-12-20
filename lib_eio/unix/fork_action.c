@@ -207,6 +207,9 @@ static void set_cloexec(int errors, int fd, int cloexec) {
 }
 
 static void action_dups(int errors, value v_config) {
+#ifdef _WIN32
+  eio_unix_fork_error(errors, "action_dups", ENOSYS);
+#else
   value v_plan = Field(v_config, 1);
   value v_blocking = Field(v_config, 2);
   int tmp = -1;
@@ -246,6 +249,7 @@ static void action_dups(int errors, value v_config) {
     set_blocking(errors, fd, blocking);
     v_blocking = Field(v_blocking, 1);
   }
+#endif
 }
 
 CAMLprim value eio_unix_fork_dups(value v_unit) {
